@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Savor Scout
 
 Recipe Explorer is a Flutter app for browsing TheMealDB categories, searching
@@ -37,3 +38,7 @@ Add three screenshots of the running app before submission:
 1. Home categories
 2. Search results
 3. Favorites
+=======
+# reciepe
+food reciepe final
+>>>>>>> d609ee4147b01f04bc8c621b6e72b012d20f6a2f
