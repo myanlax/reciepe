@@ -6,8 +6,8 @@ for recipes, viewing ingredients and instructions, and saving favorites.
 
 ## Student
 
-- Name: Manandhar susan
-- Student ID: 2024791172
+- Name: GAUTAM LAXMAN
+- Student ID: 2024791136
 
 ## Requirements
 
