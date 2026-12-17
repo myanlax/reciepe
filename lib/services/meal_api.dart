@@ -7,9 +7,16 @@ import '../models/meal.dart';
 
 class MealApi {
   static const String baseUrl = 'https://www.themealdb.com/api/json/v1/1';
+  static const Duration _requestTimeout = Duration(seconds: 5);
+  static const String timeoutMessage =
+      'The request timed out after 5 seconds. Please try again.';
+
+  Future<http.Response> _get(Uri uri) {
+    return http.get(uri).timeout(_requestTimeout);
+  }
 
   Future<List<Category>> fetchCategories() async {
-    final response = await http.get(Uri.parse('$baseUrl/categories.php'));
+    final response = await _get(Uri.parse('$baseUrl/categories.php'));
     if (response.statusCode != 200) {
       throw Exception('Failed to load categories');
     }
@@ -21,7 +28,7 @@ class MealApi {
   }
 
   Future<List<Meal>> fetchMealsByCategory(String category) async {
-    final response = await http.get(
+    final response = await _get(
       Uri.parse('$baseUrl/filter.php?c=${Uri.encodeComponent(category)}'),
     );
     if (response.statusCode != 200) {
@@ -35,7 +42,7 @@ class MealApi {
   }
 
   Future<Meal> fetchMealDetail(String id) async {
-    final response = await http.get(Uri.parse('$baseUrl/lookup.php?i=$id'));
+    final response = await _get(Uri.parse('$baseUrl/lookup.php?i=$id'));
     if (response.statusCode != 200) {
       throw Exception('Failed to load recipe');
     }
@@ -46,7 +53,7 @@ class MealApi {
   }
 
   Future<List<Meal>> searchMeals(String name) async {
-    final response = await http.get(
+    final response = await _get(
       Uri.parse('$baseUrl/search.php?s=${Uri.encodeComponent(name)}'),
     );
     if (response.statusCode != 200) {

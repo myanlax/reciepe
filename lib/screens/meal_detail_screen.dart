@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
@@ -40,6 +42,9 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
       final meal = await _api.fetchMealDetail(widget.mealId);
       if (!mounted) return;
       setState(() => _meal = meal);
+    } on TimeoutException {
+      if (!mounted) return;
+      setState(() => _error = MealApi.timeoutMessage);
     } catch (_) {
       if (!mounted) return;
       setState(

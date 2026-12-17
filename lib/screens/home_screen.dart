@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../models/category.dart';
@@ -42,6 +44,9 @@ class _HomeScreenState extends State<HomeScreen> {
       final categories = await _api.fetchCategories();
       if (!mounted) return;
       setState(() => _categories = categories);
+    } on TimeoutException {
+      if (!mounted) return;
+      setState(() => _error = MealApi.timeoutMessage);
     } catch (_) {
       if (!mounted) return;
       setState(
