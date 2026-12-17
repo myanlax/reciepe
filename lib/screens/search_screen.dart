@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
@@ -47,6 +49,9 @@ class _SearchScreenState extends State<SearchScreen> {
       final results = await _api.searchMeals(name);
       if (!mounted) return;
       setState(() => _results = results);
+    } on TimeoutException {
+      if (!mounted) return;
+      setState(() => _error = MealApi.timeoutMessage);
     } catch (_) {
       if (!mounted) return;
       setState(
